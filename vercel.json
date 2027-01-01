@@ -1,11 +1,19 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/api/protected" },
-    { "source": "/index.html", "destination": "/api/protected" }
-  ],
-  "functions": {
-    "api/protected.js": {
-      "includeFiles": ["index.html", "login.html"]
+  "version": 2,
+  "builds": [
+    {
+      "src": "protected.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["index.html", "login.html"]
+      }
     }
-  }
+  ],
+  "routes": [
+    { "src": "/api/protected", "dest": "/protected.js" },
+    { "src": "/", "dest": "/protected.js" },
+    { "src": "/index.html", "dest": "/protected.js" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/protected.js" }
+  ]
 }
