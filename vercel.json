@@ -7,6 +7,10 @@
       "config": {
         "includeFiles": ["index.html", "login.html"]
       }
+    },
+    {
+      "src": "app-logo.png",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
