@@ -2,9 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Universal Business Development Learning Hub · v21.1</title>
-<meta name="claude:search" content="A universal B2B marketing and business development learning hub adaptable to any client or industry. Summary cards with labels and copy buttons for each strategy step, a downloadable Excel prospect and sales tracker, and the 8-stage Doing Blueprint growth framework.">
+<title>Digital Marketing Courses | Business Development Learning Hub</title>
+<meta name="description" content="Learn practical digital marketing, lead generation, LinkedIn outreach, email nurture, AI workflows, and business development through structured courses and exercises.">
+<meta name="keywords" content="digital marketing courses, business development, lead generation, LinkedIn marketing, email nurture, AI marketing, online learning">
+<meta name="author" content="BD Learning Hub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<meta name="application-name" content="BD Learning Hub">
+<link rel="canonical" href="https://digitalmarketingcourses.vercel.app/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="BD Learning Hub">
+<meta property="og:title" content="Digital Marketing Courses | Business Development Learning Hub">
+<meta property="og:description" content="Learn practical digital marketing, lead generation, LinkedIn outreach, email nurture, AI workflows, and business development through structured courses and exercises.">
+<meta property="og:url" content="https://digitalmarketingcourses.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Digital Marketing Courses | Business Development Learning Hub">
+<meta name="twitter:description" content="Learn practical digital marketing, lead generation, LinkedIn outreach, email nurture, AI workflows, and business development through structured courses and exercises.">
+<meta name="twitter:url" content="https://digitalmarketingcourses.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -166,7 +183,35 @@ body.in-home .ws-right{display:none!important}
 .ws-icon-btn:hover{border-color:var(--line-strong);background:var(--surface);color:var(--ink)}
 .ws-icon-btn.active{border-color:var(--tag-border);background:var(--tag);color:var(--acc)}
 .ws-icon-btn svg{width:16px;height:16px;flex:none}
-.ws-user-name{font-size:.8rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.ws-profile-wrap{position:relative;display:flex;align-items:center}
+.ws-profile-chip{display:flex;align-items:center;gap:9px;height:38px;padding:4px 9px 4px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.ws-profile-chip:hover,.ws-profile-chip[aria-expanded=true]{border-color:var(--tag-border);background:var(--tag)}
+.ws-profile-chip:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.ws-profile-avatar{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#8b5cf6);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.ws-profile-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15}
+.ws-profile-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem;font-weight:650;color:var(--ink)}
+.ws-profile-sub{margin-top:3px;font-size:.65rem;color:var(--mute);white-space:nowrap}
+.ws-profile-chevron{width:14px;height:14px;color:var(--mute);transition:transform .18s var(--ease)}
+.ws-profile-chip[aria-expanded=true] .ws-profile-chevron{transform:rotate(180deg)}
+.ws-profile-menu{position:absolute;top:calc(100% + 8px);right:0;width:248px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow-md);z-index:90}
+.ws-profile-menu[hidden]{display:none!important}
+.ws-profile-summary{display:flex;align-items:center;gap:10px;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ws-profile-summary .ws-profile-avatar{width:36px;height:36px;flex-basis:36px;font-size:.78rem}
+.ws-profile-summary-copy{min-width:0}
+.ws-profile-summary-name{font-size:.84rem;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-profile-summary-email{margin-top:2px;font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-profile-online{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:.68rem;color:var(--ok)}
+.ws-profile-online::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.ws-profile-menu button{display:flex;align-items:center;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink-soft);font-size:.78rem;font-weight:600;text-align:left}
+.ws-profile-menu button:hover{background:var(--tag);color:var(--acc)}
+.ws-profile-menu .ws-profile-signout{color:var(--warn)}
+.ws-profile-menu .ws-profile-signout:hover{background:color-mix(in srgb,var(--warn) 10%,transparent);color:var(--warn)}
+.ws-profile-menu hr{height:1px;border:0;background:var(--line);margin:6px 0}
+@media(max-width:700px){
+  .ws-profile-chip{padding:4px;border-radius:50%}
+  .ws-profile-copy,.ws-profile-chevron{display:none}
+  .ws-profile-menu{position:fixed;top:54px;right:12px;width:min(248px,calc(100vw - 24px))}
+}
 .ws-crumb{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute);min-width:0;overflow:hidden}
 .ws-crumb a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
 .ws-crumb a:hover{color:var(--acc)}
@@ -7166,7 +7211,7 @@ function onRoute(focus){
   document.body.classList.toggle("in-home",!c);
   document.body.classList.toggle("in-roadmap",isRm);
   closeDrawers();
-  document.title=c?(c.name+" | Universal BD Learning Hub"):(isRm?"My Learning Roadmap | Universal BD Learning Hub":"Universal Business Development Learning Hub");
+  document.title=c?(c.name+" | BD Learning Hub"):(isRm?"My Learning Roadmap | BD Learning Hub":"Digital Marketing Courses | Business Development Learning Hub");
   var crumb=document.getElementById("wsCrumbCourse");
   if(crumb){
     var meta=c&&COURSE_META[c.hash];
@@ -7308,7 +7353,51 @@ onRoute(false);
 .bdl .bdl-ok{color:var(--ok)}
 .bdl-mode{display:block;width:100%;margin-top:14px;padding:8px;border:0;background:transparent;color:var(--acc);font-weight:600}
 .bdl-mode:hover{color:var(--acc-hover)}
+.profile-modal{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:20px;background:rgba(7,9,16,.72);backdrop-filter:blur(6px)}
+.profile-modal[hidden]{display:none!important}
+.profile-modal-box{position:relative;width:100%;max-width:420px;padding:26px;border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--shadow-md)}
+.profile-modal-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;border-radius:50%;background:var(--surface);color:var(--mute);font-size:20px;line-height:1}
+.profile-modal-close:hover{background:var(--tag);color:var(--acc)}
+.profile-modal h2{margin:0 0 20px;font:600 24px/1.2 var(--font-serif)}
+.profile-account-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.profile-account-head .ws-profile-avatar{width:48px;height:48px;flex-basis:48px;font-size:.9rem}
+.profile-account-name{font-size:.95rem;font-weight:650;color:var(--ink)}
+.profile-account-email{margin-top:3px;font-size:.78rem;color:var(--mute)}
+.profile-detail{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:.82rem}
+.profile-detail span{color:var(--mute)}
+.profile-detail strong{color:var(--ink);font-weight:600;text-align:right}
+.profile-modal label{display:block;margin-bottom:6px;font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.profile-modal input{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.profile-modal input[readonly]{color:var(--mute)}
+.profile-modal-status{min-height:1.5em;margin:10px 0;color:var(--warn);font-size:.78rem}
+.profile-modal-status.ok{color:var(--ok)}
+.profile-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.profile-modal-actions button{padding:9px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-weight:600}
+.profile-modal-actions .profile-save{border-color:var(--acc);background:var(--acc);color:#fff}
+.profile-modal-actions .profile-save:hover{background:var(--acc-hover)}
 </style>
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+  <div class="profile-modal-box">
+    <button type="button" class="profile-modal-close" id="profileModalClose" aria-label="Close account menu">&times;</button>
+    <h2 id="profileModalTitle">My Account</h2>
+    <div id="profileAccountView">
+      <div class="profile-account-head">
+        <span class="ws-profile-avatar" id="profileModalAvatar">U</span>
+        <div><div class="profile-account-name" id="profileModalName">User</div><div class="profile-account-email" id="profileModalEmail"></div></div>
+      </div>
+      <div class="profile-detail"><span>Workspace</span><strong>Learning Hub</strong></div>
+      <div class="profile-detail"><span>Account status</span><strong>Online</strong></div>
+    </div>
+    <div id="profileSettingsView" hidden>
+      <label for="profileNameInput">Display name</label>
+      <input type="text" id="profileNameInput" autocomplete="name">
+      <label for="profileEmailInput" style="margin-top:14px">Email</label>
+      <input type="email" id="profileEmailInput" readonly>
+      <p class="profile-modal-status" id="profileModalStatus" role="status"></p>
+      <div class="profile-modal-actions"><button type="button" id="profileCancel">Cancel</button><button type="button" class="profile-save" id="profileSave">Save changes</button></div>
+    </div>
+  </div>
+</div>
 <div class="bdl" id="bdlScreen" role="dialog" aria-modal="true" aria-labelledby="bdlTitle" hidden>
   <form class="bdl-box" id="bdlForm" novalidate>
     <div class="bdl-brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true" focusable="false"><path fill="#4f46e5" d="M3 45V27a18 18 0 0 1 18 18z"/><path fill="#7c6cf5" d="M17 31V13a18 18 0 0 1 18 18z"/><circle fill="#10b981" cx="38" cy="10" r="8"/></svg></span>BD Learning Hub</div>
@@ -7333,34 +7422,93 @@ onRoute(false);
 
   var $=function(id){return document.getElementById(id)};
   var screen=$("bdlScreen"),form=$("bdlForm"),email=$("bdlEmail"),pass=$("bdlPass"),err=$("bdlErr"),btn=$("bdlSubmit");
-  function makeLogout(){
-    var b=document.createElement("button");
-    b.type="button";b.className="ws-icon-btn";b.innerHTML="<span>Log out</span>";
-    return b;
-  }
-  function makeUserLabel(){
-    var s=document.createElement("span");
-    s.className="ws-user-name";
-    s.hidden=true;
-    return s;
-  }
-  var outCourse=makeLogout(),outHome=makeLogout();
-  var userCourse=makeUserLabel(),userHome=makeUserLabel();
-  var courseRight=document.querySelector("#courseTopbar .ws-topbar-right");
-  var homeBar=document.querySelector("#viewHome header .bar");
-  if(courseRight){courseRight.appendChild(userCourse);courseRight.appendChild(outCourse)}
-  if(homeBar){homeBar.appendChild(userHome);homeBar.appendChild(outHome)}
-  function setUserName(session){
+  var profileComponents=[],profileSignoutButtons=[],currentSession=null;
+  function getProfileData(session){
     var user=session&&session.user;
     var metadata=user&&user.user_metadata;
     var fullName=metadata&&(metadata.full_name||metadata.name||metadata.user_name);
-    var email=user&&user.email;
+    var email=user&&user.email||"";
     var name=fullName||(email?email.split("@")[0]: "");
-    [userCourse,userHome].forEach(function(label){
-      label.textContent=name||"User";
-      label.hidden=!name;
+    var initials=(name||email||"U").split(/[\s._-]+/).filter(Boolean).slice(0,2).map(function(x){return x.charAt(0).toUpperCase()}).join("")||"U";
+    return {name:name||"User",email:email,initials:initials};
+  }
+  function closeProfileMenus(except){
+    profileComponents.forEach(function(c){if(c!==except){c.chip.setAttribute("aria-expanded","false");c.menu.hidden=true}});
+  }
+  function openProfileModal(mode){
+    var data=getProfileData(currentSession);
+    var account=$("profileAccountView"),settings=$("profileSettingsView"),title=$("profileModalTitle"),status=$("profileModalStatus");
+    closeProfileMenus();
+    account.hidden=mode!=="account";
+    settings.hidden=mode!=="settings";
+    title.textContent=mode==="settings"?"Account Settings":"My Account";
+    $("profileModalAvatar").textContent=data.initials;
+    $("profileModalName").textContent=data.name;
+    $("profileModalEmail").textContent=data.email;
+    $("profileNameInput").value=data.name==="User"?"":data.name;
+    $("profileEmailInput").value=data.email;
+    status.textContent="";
+    status.className="profile-modal-status";
+    $("profileModal").hidden=false;
+    if(mode==="settings")$("profileNameInput").focus();else $("profileModalClose").focus();
+  }
+  function closeProfileModal(){
+    $("profileModal").hidden=true;
+  }
+  function makeProfileComponent(){
+    var wrap=document.createElement("div"),chip=document.createElement("button"),menu=document.createElement("div");
+    wrap.className="ws-profile-wrap";wrap.hidden=true;
+    chip.type="button";chip.className="ws-profile-chip";chip.setAttribute("aria-expanded","false");
+    chip.innerHTML='<span class="ws-profile-avatar">U</span><span class="ws-profile-copy"><span class="ws-profile-name">User</span><span class="ws-profile-sub">Learning Hub</span></span><svg class="ws-profile-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 6l4.5 4 4.5-4"/></svg>';
+    menu.className="ws-profile-menu";menu.hidden=true;
+    menu.innerHTML='<div class="ws-profile-summary"><span class="ws-profile-avatar">U</span><div class="ws-profile-summary-copy"><div class="ws-profile-summary-name">User</div><div class="ws-profile-summary-email"></div><div class="ws-profile-online">Online</div></div></div><button type="button" data-profile-action="account">My Account</button><button type="button" data-profile-action="settings">Account Settings</button><hr><button type="button" class="ws-profile-signout" data-profile-action="signout">Sign out</button>';
+    wrap.appendChild(chip);wrap.appendChild(menu);
+    var component={wrap:wrap,chip:chip,menu:menu,name:chip.querySelector(".ws-profile-name"),avatar:chip.querySelector(".ws-profile-avatar"),summaryName:menu.querySelector(".ws-profile-summary-name"),summaryEmail:menu.querySelector(".ws-profile-summary-email"),summaryAvatar:menu.querySelector(".ws-profile-summary .ws-profile-avatar")};
+    chip.addEventListener("click",function(){
+      var open=chip.getAttribute("aria-expanded")==="true";
+      closeProfileMenus(component);
+      chip.setAttribute("aria-expanded",open?"false":"true");
+      menu.hidden=open;
+    });
+    menu.addEventListener("click",function(e){
+      var action=e.target.closest("[data-profile-action]");
+      if(!action)return;
+      closeProfileMenus();
+      if(action.dataset.profileAction==="account")openProfileModal("account");
+      if(action.dataset.profileAction==="settings")openProfileModal("settings");
+      if(action.dataset.profileAction==="signout")logout();
+    });
+    var signout=menu.querySelector(".ws-profile-signout");
+    profileSignoutButtons.push(signout);
+    profileComponents.push(component);
+    return wrap;
+  }
+  function setProfileSession(session){
+    currentSession=session;
+    var data=getProfileData(session),loggedIn=!!(session&&session.user);
+    profileComponents.forEach(function(c){
+      c.wrap.hidden=!loggedIn;c.name.textContent=data.name;c.avatar.textContent=data.initials;c.summaryName.textContent=data.name;c.summaryEmail.textContent=data.email;c.summaryAvatar.textContent=data.initials;
     });
   }
+  var courseRight=document.querySelector("#courseTopbar .ws-topbar-right");
+  var homeBar=document.querySelector("#viewHome header .bar");
+  if(courseRight)courseRight.appendChild(makeProfileComponent());
+  if(homeBar)homeBar.appendChild(makeProfileComponent());
+  document.addEventListener("click",function(e){profileComponents.forEach(function(c){if(!c.wrap.contains(e.target)){c.chip.setAttribute("aria-expanded","false");c.menu.hidden=true}})});
+  window.addEventListener("keydown",function(e){if(e.key==="Escape"){closeProfileMenus();if(!$("profileModal").hidden)closeProfileModal()}});
+  $("profileModalClose").addEventListener("click",closeProfileModal);
+  $("profileCancel").addEventListener("click",closeProfileModal);
+  $("profileSave").addEventListener("click",function(){
+    var input=$("profileNameInput"),status=$("profileModalStatus"),name=input.value.trim();
+    if(!name){status.textContent="Enter a display name.";input.focus();return}
+    if(!client){status.textContent="Login service unavailable.";return}
+    status.textContent="Saving...";
+    client.auth.updateUser({data:{full_name:name}}).then(function(r){
+      if(r.error){status.textContent=r.error.message;return}
+      status.className="profile-modal-status ok";status.textContent="Display name updated.";
+      if(r.data&&r.data.user)setProfileSession({user:r.data.user});
+    }).catch(function(){status.textContent="Couldn\u2019t update your display name. Try again."});
+  });
   function lock(on){
     screen.hidden=!on;
     Array.prototype.forEach.call(document.body.children,function(el){if(el!==screen)el.inert=on});
@@ -7386,7 +7534,7 @@ onRoute(false);
     btn.disabled=true;
   }else{
     client.auth.onAuthStateChange(function(event,session){
-      setUserName(session);
+      setProfileSession(session);
       if(session)lock(false);else if(screen.hidden)lock(true);
     });
   }
@@ -7405,17 +7553,15 @@ onRoute(false);
   });
   function logout(){
     if(!client)return;
-    outCourse.disabled=true;outHome.disabled=true;
+    profileSignoutButtons.forEach(function(b){b.disabled=true});
     client.auth.signOut({scope:"local"}).then(function(r){
-      outCourse.disabled=false;outHome.disabled=false;
+      profileSignoutButtons.forEach(function(b){b.disabled=false});
       if(r.error){err.textContent=r.error.message;lock(true)}
     }).catch(function(){
-      outCourse.disabled=false;outHome.disabled=false;
+      profileSignoutButtons.forEach(function(b){b.disabled=false});
       err.textContent="Couldn\u2019t log out. Try again.";lock(true);
     });
   }
-  outCourse.addEventListener("click",logout);
-  outHome.addEventListener("click",logout);
 })();
 </script>
 </body>
