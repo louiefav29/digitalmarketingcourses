@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/protected" },
+    { "source": "/index.html", "destination": "/api/protected" }
+  ],
+  "functions": {
+    "api/protected.js": {
+      "includeFiles": ["index.html", "login.html"]
+    }
+  }
+}

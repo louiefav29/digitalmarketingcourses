@@ -1857,7 +1857,7 @@ section[id] .card[id],section[id] .prereq-box[id],section[id] .lesson-head-wrap[
   <div><a class="back" href="#home"><svg class="nav-arrow nav-arrow-left" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8h-9"/><path d="M7.25 4.25L3.5 8l3.75 3.75"/></svg><span>All courses</span></a><h1 style="margin-top:4px">LinkedIn Growth &amp; Lead Generation</h1><p class="sub">Course 9 · The Complete Guide to LinkedIn Positioning, Content Strategy, Audience Building, and Lead Generation</p></div>
   <div class="bar"><button class="btn copy-icon-btn has-label" type="button" id="copyAll16" aria-label="Copy all course content" title="Copy all course content"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="copy-lbl">Copy course</span></button></div>
 </header>
-<div class="goal"><b>Goal:</b> turn LinkedIn into a predictable, ethical business growth and lead generation channel across 10 practical modules and 52 lessons—building sharp positioning, optimizing your profile for conversion, running a balanced content and daily 30/30/30/10 engagement system, capturing owned email leads, repurposing across platforms, and executing a realistic 30-day growth plan.</div>
+<div class="goal"><b>Goal:</b> turn LinkedIn into a predictable, ethical business growth and lead generation channel across 10 practical modules and 42 lessons—building sharp positioning, optimizing your profile for conversion, running a balanced content and daily 30/30/30/10 engagement system, capturing owned email leads, repurposing across platforms, and executing a realistic 30-day growth plan.</div>
 <div id="c16ModulesSlot"></div>
 <footer>Consistent LinkedIn growth is not built on hacks or overnight promises. It compounds through clear positioning, helpful content, genuine daily engagement, and owned relationships built on trust.</footer>
 </section>
@@ -6096,7 +6096,7 @@ function renderContinue(doneCount){
   kicker.textContent=reason;
   title.textContent="Course "+meta.num+": "+target.name;
   var nextHint=(m.inProg&&m.nextLesson)?(" · Next: "+m.nextLesson.title):"";
-  sub.textContent=meta.cat+" · "+m.lessonsDone+"/"+m.lessonsTotal+" lessons · "+m.checked+"/"+m.total+" checklist ("+m.pct+"%)"+nextHint;
+  sub.textContent=meta.cat+" · "+m.lessonsDone+"/"+m.lessonsTotal+" sections · "+m.checked+"/"+m.total+" checklist ("+m.pct+"%)"+nextHint;
   btn.href="#"+target.hash;
   var ctaTxt=(m.inProg||rec.some(function(x){return x.hash===target.hash}))?"Continue course":"Start course";
   btn.innerHTML='<span>'+ctaTxt+'</span>'+ARROW_RIGHT;
@@ -6114,7 +6114,7 @@ function renderSidebarSummary(cur){
     '<div class="sb-course-top"><span class="label">Course '+meta.num+'</span><span class="status-pill '+statusCls+'">'+statusLabel+'</span></div>' +
     '<p class="sb-course-title">'+esc(cur.name)+'</p>' +
     '<div class="mini-bar'+(m.done?' is-done':'')+'"><span style="width:'+m.pct+'%"></span></div>' +
-    '<p class="sb-course-sub">'+m.lessonsDone+' / '+m.lessonsTotal+' lessons · '+m.pct+'%</p>';
+    '<p class="sb-course-sub">'+m.lessonsDone+' / '+m.lessonsTotal+' sections · '+m.pct+'%</p>';
 }
 
 function renderSidebarModules(cur){
@@ -6226,7 +6226,7 @@ function renderRightPanel(cur){
     '<div class="rp-card">' +
       '<div class="rp-head"><p class="rp-title">Course '+meta.num+' Progress</p><span class="status-pill '+statusCls+'">'+statusLabel+'</span></div>' +
       '<div class="rp-prog-num">'+m.pct+'%</div>' +
-      '<div class="rp-prog-split"><span>'+m.lessonsDone+' of '+m.lessonsTotal+' lessons completed</span><span>'+m.checked+' of '+m.total+' checklist items verified</span></div>' +
+      '<div class="rp-prog-split"><span>'+m.lessonsDone+' of '+m.lessonsTotal+' sections completed</span><span>'+m.checked+' of '+m.total+' checklist items verified</span></div>' +
       '<div class="mini-bar'+(m.done?' is-done':'')+'"><span style="width:'+m.pct+'%"></span></div>' +
       rpMetaChips +
     '</div>';
@@ -6416,7 +6416,7 @@ function progress(){
       var pTxt=card.querySelector("[data-prog-txt]");
       var pPct=card.querySelector("[data-prog-pct]");
       var pBar=card.querySelector("[data-prog-bar]");
-      if(pTxt)pTxt.textContent=m.lessonsDone+"/"+m.lessonsTotal+" lessons · "+m.checked+"/"+m.total+" checklist";
+      if(pTxt)pTxt.textContent=m.lessonsDone+"/"+m.lessonsTotal+" sections · "+m.checked+"/"+m.total+" checklist";
       if(pPct)pPct.textContent=m.pct+"%";
       if(pBar){
         pBar.classList.toggle("is-done",m.done);
