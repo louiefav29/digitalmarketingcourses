@@ -38,9 +38,11 @@
     var URL="https://vqymagldumebhqpbrmbn.supabase.co",KEY="sb_publishable_JagmGjTYsz6ZaX78jCXVRg_KvmTgvHq";
     var $=function(id){return document.getElementById(id)},form=$("loginForm"),email=$("email"),pass=$("password"),err=$("error"),btn=$("submit");
     $("show").addEventListener("change",function(){pass.type=this.checked?"text":"password"});
-    var store={getItem:function(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}},
-      setItem:function(k,v){try{var keep=localStorage.getItem(k)!==null||(sessionStorage.getItem(k)===null&&$("keep").checked);(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}}},
-      removeItem:function(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(e){}}};
+    var store={
+      getItem:function(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}},
+      setItem:function(k,v){try{var keep=localStorage.getItem(k)!==null||(sessionStorage.getItem(k)===null&&$("keep").checked);(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},
+      removeItem:function(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(e){}}
+    };
     var client=window.supabase.createClient(URL,KEY,{auth:{storage:store}});
     form.addEventListener("submit",async function(e){
       e.preventDefault();err.textContent="";
