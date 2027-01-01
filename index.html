@@ -7298,19 +7298,27 @@ onRoute(false);
 .bdl-submit{width:100%;margin-top:12px;padding:11px;border:0;border-radius:var(--radius-sm);background:var(--acc);color:var(--card);font-weight:600}
 .bdl-submit:hover{background:var(--acc-hover)}
 .bdl .bdl-err{color:var(--warn);margin:4px 0 0;min-height:1.66em}
+.bdl .bdl-ok{color:var(--ok)}
+.bdl-mode{display:block;width:100%;margin-top:14px;padding:8px;border:0;background:transparent;color:var(--acc);font-weight:600}
+.bdl-mode:hover{color:var(--acc-hover)}
 </style>
 <div class="bdl" id="bdlScreen" role="dialog" aria-modal="true" aria-labelledby="bdlTitle" hidden>
   <form class="bdl-box" id="bdlForm" novalidate>
     <div class="bdl-brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true" focusable="false"><path fill="#4f46e5" d="M3 45V27a18 18 0 0 1 18 18z"/><path fill="#7c6cf5" d="M17 31V13a18 18 0 0 1 18 18z"/><circle fill="#10b981" cx="38" cy="10" r="8"/></svg></span>BD Learning Hub</div>
     <h1 id="bdlTitle">Log in</h1>
-    <p>Continue to your courses.</p>
+    <p id="bdlSubtitle">Continue to your courses.</p>
+    <div id="bdlNameWrap" hidden>
+      <label for="bdlName">Full name</label>
+      <input type="text" id="bdlName" autocomplete="name">
+    </div>
     <label for="bdlEmail">Email</label>
     <input type="email" id="bdlEmail" autocomplete="username" required>
     <label for="bdlPass">Password</label>
     <input type="password" id="bdlPass" autocomplete="current-password" required>
     <label class="bdl-check"><input type="checkbox" id="bdlShow">Show password</label>
     <label class="bdl-check"><input type="checkbox" id="bdlKeep">Keep me logged in</label>
-    <button type="submit" class="bdl-submit">Log in</button>
+    <button type="submit" class="bdl-submit" id="bdlSubmit">Log in</button>
+    <button type="button" class="bdl-mode" id="bdlMode">Create account</button>
     <p class="bdl-err" id="bdlErr" role="alert"></p>
   </form>
 </div>
@@ -7322,10 +7330,32 @@ onRoute(false);
   var SUPABASE_KEY="sb_publishable_JagmGjTYsz6ZaX78jCXVRg_KvmTgvHq";
 
   var $=function(id){return document.getElementById(id)};
-  var screen=$("bdlScreen"),form=$("bdlForm"),email=$("bdlEmail"),pass=$("bdlPass"),err=$("bdlErr"),btn=form.querySelector(".bdl-submit");
-  var out=document.createElement("button");
-  out.type="button";out.className="ws-icon-btn";out.innerHTML="<span>Log out</span>";
-  document.querySelector("#courseTopbar .ws-topbar-right").appendChild(out);
+  var screen=$("bdlScreen"),form=$("bdlForm"),email=$("bdlEmail"),pass=$("bdlPass"),err=$("bdlErr"),btn=$("bdlSubmit");
+  var name=$("bdlName"),nameWrap=$("bdlNameWrap"),modeBtn=$("bdlMode"),title=$("bdlTitle"),subtitle=$("bdlSubtitle");
+  var mode="login";
+  function makeLogout(){
+    var b=document.createElement("button");
+    b.type="button";b.className="ws-icon-btn";b.innerHTML="<span>Log out</span>";
+    return b;
+  }
+  var outCourse=makeLogout(),outHome=makeLogout();
+  var courseRight=document.querySelector("#courseTopbar .ws-topbar-right");
+  var homeBar=document.querySelector("#viewHome header .bar");
+  if(courseRight)courseRight.appendChild(outCourse);
+  if(homeBar)homeBar.appendChild(outHome);
+  function setMode(next){
+    mode=next;
+    var signup=mode==="signup";
+    title.textContent=signup?"Create account":"Log in";
+    subtitle.textContent=signup?"Create a user to access your courses.":"Continue to your courses.";
+    btn.textContent=signup?"Create account":"Log in";
+    modeBtn.textContent=signup?"Already have an account? Log in":"Create account";
+    nameWrap.hidden=!signup;
+    name.required=signup;
+    pass.autocomplete=signup?"new-password":"current-password";
+    err.textContent="";err.className="bdl-err";
+  }
+  modeBtn.addEventListener("click",function(){setMode(mode==="login"?"signup":"login")});
   function lock(on){
     screen.hidden=!on;
     Array.prototype.forEach.call(document.body.children,function(el){if(el!==screen)el.inert=on});
@@ -7360,13 +7390,34 @@ onRoute(false);
     if(!email.value||!email.checkValidity()){err.textContent="Enter a valid email address.";email.focus();return}
     if(!pass.value){err.textContent="Enter your password.";pass.focus();return}
     err.textContent="";btn.disabled=true;
-    client.auth.signInWithPassword({email:email.value.trim(),password:pass.value}).then(function(r){
+    var action=mode==="signup"
+      ?client.auth.signUp({email:email.value.trim(),password:pass.value,options:{data:{full_name:name.value.trim()}}})
+      :client.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+    action.then(function(r){
       btn.disabled=false;
       if(r.error){err.textContent=r.error.message;return}
+      if(mode==="signup"&&!r.data.session){
+        form.reset();pass.type="password";setMode("login");
+        err.className="bdl-err bdl-ok";
+        err.textContent="Account created. Check your email to confirm it, then log in.";
+        return;
+      }
       form.reset();pass.type="password";
     }).catch(function(){btn.disabled=false;err.textContent="Couldn\u2019t reach the login service. Try again."});
   });
-  out.addEventListener("click",function(){if(client)client.auth.signOut({scope:"local"})});
+  function logout(){
+    if(!client)return;
+    outCourse.disabled=true;outHome.disabled=true;
+    client.auth.signOut({scope:"local"}).then(function(r){
+      outCourse.disabled=false;outHome.disabled=false;
+      if(r.error){err.textContent=r.error.message;lock(true)}
+    }).catch(function(){
+      outCourse.disabled=false;outHome.disabled=false;
+      err.textContent="Couldn\u2019t log out. Try again.";lock(true);
+    });
+  }
+  outCourse.addEventListener("click",logout);
+  outHome.addEventListener("click",logout);
 })();
 </script>
 </body>
