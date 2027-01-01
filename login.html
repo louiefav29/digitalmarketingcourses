@@ -13,7 +13,12 @@
     .brand{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-weight:600}.brand img{width:38px;height:38px}
     h1{margin:0 0 6px;font-size:28px}.sub{margin:0 0 20px;color:var(--mute)}label{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
     input[type=email],input[type=password]{width:100%;padding:10px 12px;margin-bottom:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:16px}
-    .check{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:400;cursor:pointer}.check input{width:18px;height:18px}
+    .check{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:400;cursor:pointer;user-select:none}
+    .check input{appearance:none;-webkit-appearance:none;width:38px;height:22px;flex:0 0 38px;margin:0;position:relative;border:1px solid var(--line);border-radius:999px;background:#2b3245;cursor:pointer;transition:.2s ease}
+    .check input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:.2s ease}
+    .check input:checked{border-color:var(--acc);background:var(--acc)}
+    .check input:checked::after{transform:translateX(16px)}
+    .check input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
     .submit{width:100%;padding:11px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}.submit:disabled{opacity:.6}
     .err{min-height:1.66em;margin:10px 0 0;color:var(--warn)}
   </style>
