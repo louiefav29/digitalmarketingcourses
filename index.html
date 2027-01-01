@@ -166,6 +166,7 @@ body.in-home .ws-right{display:none!important}
 .ws-icon-btn:hover{border-color:var(--line-strong);background:var(--surface);color:var(--ink)}
 .ws-icon-btn.active{border-color:var(--tag-border);background:var(--tag);color:var(--acc)}
 .ws-icon-btn svg{width:16px;height:16px;flex:none}
+.ws-user-name{font-size:.8rem;font-weight:600;color:var(--ink-soft);white-space:nowrap}
 .ws-crumb{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--mute);min-width:0;overflow:hidden}
 .ws-crumb a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
 .ws-crumb a:hover{color:var(--acc)}
@@ -7294,7 +7295,13 @@ onRoute(false);
 .bdl p{margin:0 0 20px;color:var(--mute);font-size:14px}
 .bdl label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .bdl input[type=email],.bdl input[type=password],.bdl input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:16px}
-.bdl .bdl-check{display:flex;align-items:center;gap:8px;font-weight:400;margin-bottom:8px}
+.bdl .bdl-check{display:flex;align-items:center;gap:10px;font-weight:400;margin-bottom:10px;cursor:pointer;user-select:none;color:var(--ink-soft)}
+.bdl .bdl-check input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:38px;height:22px;margin:0;flex:0 0 38px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.bdl .bdl-check input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s var(--ease),background-color .18s var(--ease)}
+.bdl .bdl-check input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+.bdl .bdl-check input[type=checkbox]:checked::after{transform:translateX(16px);background:#fff}
+.bdl .bdl-check input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.bdl .bdl-check:hover input[type=checkbox]:not(:checked){border-color:var(--acc)}
 .bdl-submit{width:100%;margin-top:12px;padding:11px;border:0;border-radius:var(--radius-sm);background:var(--acc);color:var(--card);font-weight:600}
 .bdl-submit:hover{background:var(--acc-hover)}
 .bdl .bdl-err{color:var(--warn);margin:4px 0 0;min-height:1.66em}
@@ -7307,10 +7314,6 @@ onRoute(false);
     <div class="bdl-brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true" focusable="false"><path fill="#4f46e5" d="M3 45V27a18 18 0 0 1 18 18z"/><path fill="#7c6cf5" d="M17 31V13a18 18 0 0 1 18 18z"/><circle fill="#10b981" cx="38" cy="10" r="8"/></svg></span>BD Learning Hub</div>
     <h1 id="bdlTitle">Log in</h1>
     <p id="bdlSubtitle">Continue to your courses.</p>
-    <div id="bdlNameWrap" hidden>
-      <label for="bdlName">Full name</label>
-      <input type="text" id="bdlName" autocomplete="name">
-    </div>
     <label for="bdlEmail">Email</label>
     <input type="email" id="bdlEmail" autocomplete="username" required>
     <label for="bdlPass">Password</label>
@@ -7318,7 +7321,6 @@ onRoute(false);
     <label class="bdl-check"><input type="checkbox" id="bdlShow">Show password</label>
     <label class="bdl-check"><input type="checkbox" id="bdlKeep">Keep me logged in</label>
     <button type="submit" class="bdl-submit" id="bdlSubmit">Log in</button>
-    <button type="button" class="bdl-mode" id="bdlMode">Create account</button>
     <p class="bdl-err" id="bdlErr" role="alert"></p>
   </form>
 </div>
@@ -7331,31 +7333,34 @@ onRoute(false);
 
   var $=function(id){return document.getElementById(id)};
   var screen=$("bdlScreen"),form=$("bdlForm"),email=$("bdlEmail"),pass=$("bdlPass"),err=$("bdlErr"),btn=$("bdlSubmit");
-  var name=$("bdlName"),nameWrap=$("bdlNameWrap"),modeBtn=$("bdlMode"),title=$("bdlTitle"),subtitle=$("bdlSubtitle");
-  var mode="login";
   function makeLogout(){
     var b=document.createElement("button");
     b.type="button";b.className="ws-icon-btn";b.innerHTML="<span>Log out</span>";
     return b;
   }
+  function makeUserLabel(){
+    var s=document.createElement("span");
+    s.className="ws-user-name";
+    s.hidden=true;
+    return s;
+  }
   var outCourse=makeLogout(),outHome=makeLogout();
+  var userCourse=makeUserLabel(),userHome=makeUserLabel();
   var courseRight=document.querySelector("#courseTopbar .ws-topbar-right");
   var homeBar=document.querySelector("#viewHome header .bar");
-  if(courseRight)courseRight.appendChild(outCourse);
-  if(homeBar)homeBar.appendChild(outHome);
-  function setMode(next){
-    mode=next;
-    var signup=mode==="signup";
-    title.textContent=signup?"Create account":"Log in";
-    subtitle.textContent=signup?"Create a user to access your courses.":"Continue to your courses.";
-    btn.textContent=signup?"Create account":"Log in";
-    modeBtn.textContent=signup?"Already have an account? Log in":"Create account";
-    nameWrap.hidden=!signup;
-    name.required=signup;
-    pass.autocomplete=signup?"new-password":"current-password";
-    err.textContent="";err.className="bdl-err";
+  if(courseRight){courseRight.appendChild(userCourse);courseRight.appendChild(outCourse)}
+  if(homeBar){homeBar.appendChild(userHome);homeBar.appendChild(outHome)}
+  function setUserName(session){
+    var user=session&&session.user;
+    var metadata=user&&user.user_metadata;
+    var fullName=metadata&&(metadata.full_name||metadata.name||metadata.user_name);
+    var email=user&&user.email;
+    var name=fullName||(email?email.split("@")[0]: "");
+    [userCourse,userHome].forEach(function(label){
+      label.textContent=name||"User";
+      label.hidden=!name;
+    });
   }
-  modeBtn.addEventListener("click",function(){setMode(mode==="login"?"signup":"login")});
   function lock(on){
     screen.hidden=!on;
     Array.prototype.forEach.call(document.body.children,function(el){if(el!==screen)el.inert=on});
@@ -7381,6 +7386,7 @@ onRoute(false);
     btn.disabled=true;
   }else{
     client.auth.onAuthStateChange(function(event,session){
+      setUserName(session);
       if(session)lock(false);else if(screen.hidden)lock(true);
     });
   }
@@ -7390,18 +7396,10 @@ onRoute(false);
     if(!email.value||!email.checkValidity()){err.textContent="Enter a valid email address.";email.focus();return}
     if(!pass.value){err.textContent="Enter your password.";pass.focus();return}
     err.textContent="";btn.disabled=true;
-    var action=mode==="signup"
-      ?client.auth.signUp({email:email.value.trim(),password:pass.value,options:{data:{full_name:name.value.trim()}}})
-      :client.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+    var action=client.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
     action.then(function(r){
       btn.disabled=false;
       if(r.error){err.textContent=r.error.message;return}
-      if(mode==="signup"&&!r.data.session){
-        form.reset();pass.type="password";setMode("login");
-        err.className="bdl-err bdl-ok";
-        err.textContent="Account created. Check your email to confirm it, then log in.";
-        return;
-      }
       form.reset();pass.type="password";
     }).catch(function(){btn.disabled=false;err.textContent="Couldn\u2019t reach the login service. Try again."});
   });
