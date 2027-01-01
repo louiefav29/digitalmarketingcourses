@@ -19,6 +19,12 @@ async function validToken(token) {
 
 module.exports = async function handler(req, res) {
   try {
+    if (req.url === "/app-logo.png") {
+      res.setHeader("Content-Type", "image/png");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      res.status(200).send(fs.readFileSync(path.join(process.cwd(), "app-logo.png")));
+      return;
+    }
     const token = bearer(req);
     if (await validToken(token)) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");

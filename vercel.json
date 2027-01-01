@@ -5,12 +5,8 @@
       "src": "protected.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["index.html", "login.html"]
+        "includeFiles": ["index.html", "login.html", "app-logo.png"]
       }
-    },
-    {
-      "src": "app-logo.png",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
